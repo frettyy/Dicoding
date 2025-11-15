@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>App</title>
+
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#0b5cff" />
+    <script type="module" crossorigin src="/assets/index-DnV0YnlX.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-vky1Otlf.css">
+  <link rel="manifest" href="/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/registerSW.js"></script></head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header>
+      <div class="main-header container">
+        <a class="brand-name" href="#/">App</a>
+
+        <nav id="navigation-drawer" class="navigation-drawer" aria-label="Main">
+          <ul id="nav-list" class="nav-list">
+            <a href="#/" data-route="/">Beranda</a>
+            <a href="#/add" data-route="/add">Tambah</a>
+            <a href="#/register" data-route="/register">Register</a>
+            <a href="#/about" data-route="/about">About</a>
+          </ul>
+        </nav>
+
+        <button
+          id="drawer-button"
+          class="drawer-button"
+          aria-expanded="false"
+          aria-controls="navigation-drawer"
+        >
+          ☰
+        </button>
+        <button id="btn-install" style="margin-left: 8px; display: none">
+          Install
+        </button>
+        
+        <!-- <div id="push-debug" style="margin-top:8px; display:none; font-size:0.9rem;">
+          <strong>Push Debug:</strong>
+          <div id="push-debug-info"></div>
+          <div style="margin-top:6px;">
+            <button id="btn-debug-subscribe">Subscribe</button>
+            <button id="btn-debug-unsubscribe">Unsubscribe</button>
+            <button id="btn-debug-refresh">Refresh</button>
+            <button id="btn-debug-trigger">Trigger Push</button>
+          </div>
+        </div>
+      </div> -->
+    </header>
+
+    <main
+      id="main-content"
+      class="main-content"
+      tabindex="-1"
+      role="main"
+    ></main>
+
+    <!-- Leaflet JS -->
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+      ></script>
+
+      <script>
+        if ("serviceWorker" in navigator) {
+          window.addEventListener("load", () => {
+            navigator.serviceWorker
+              .register("/service-worker.js")
+              .then(() => console.log("SW registered"))
+              .catch((err) => console.log("SW error", err));
+          });
+        }
+      </script>
+
+  </body>
+</html>

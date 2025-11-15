@@ -1,0 +1,286 @@
+/* skip link */
+.skip-link {
+  position: absolute;
+  left: -999px;
+}
+.skip-link:focus {
+  left: 8px;
+  top: 8px;
+  background: #000;
+  color: #fff;
+  padding: 8px;
+}
+
+/* view transitions */
+.view {
+  transition: opacity 240ms ease, transform 240ms ease;
+}
+.view-enter {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+/* map */
+#map,
+#mini-map {
+  width: 100%;
+  height: 50vh;
+  border-radius: 8px;
+  margin-top: 12px;
+}
+
+/* list */
+.items-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 48vh;
+  overflow: auto;
+}
+.list-item {
+  padding: 8px;
+  border: 1px solid #eee;
+  margin-bottom: 8px;
+  display: block;
+  background: #fff;
+  cursor: pointer;
+  border-radius: 6px;
+}
+.list-item.active {
+  box-shadow: 0 0 0 3px rgba(0, 120, 212, 0.12);
+  border-color: #0078d4;
+}
+.marker-highlight {
+  transform: scale(1.12);
+  transition: transform 300ms;
+}
+
+/* per-story download icon button */
+.list-item {
+  position: relative;
+  padding-right: 48px; /* room for right-aligned icon */
+}
+.btn-download-story {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  padding: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  cursor: pointer;
+  border-radius: 6px;
+}
+.btn-download-story:hover {
+  background: rgba(11, 92, 255, 0.06);
+  color: var(--primary);
+}
+.btn-download-story svg {
+  display: block;
+}
+
+/* form */
+.form-group {
+  margin-bottom: 12px;
+}
+button {
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* General theme */
+:root {
+  --bg: #f6f8fb;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --primary: #0b5cff;
+  --accent: #06b6d4;
+  --radius: 10px;
+  --container: 1100px;
+  --shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, var(--bg), #fff 60%);
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 16px;
+}
+
+header {
+  padding: 18px 0;
+}
+.main-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.brand-name {
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.navigation-drawer {
+  margin-left: auto;
+}
+.nav-list {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+}
+.nav-list a {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--muted);
+  text-decoration: none;
+}
+.nav-list a:hover {
+  background: rgba(11, 92, 255, 0.06);
+  color: var(--primary);
+}
+
+#drawer-button {
+  display: none;
+}
+
+.main-content {
+  padding: 20px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.hero {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+.hero h1 {
+  margin: 0;
+  font-size: 28px;
+}
+.hero p {
+  margin: 6px 0;
+  color: var(--muted);
+}
+
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+.item-card {
+  background: linear-gradient(180deg, #fff, #fbfdff);
+  border-radius: 10px;
+  padding: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.03);
+}
+.item-card h3 {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+}
+.item-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* responsive */
+@media (max-width: 720px) {
+  .nav-list {
+    display: none;
+  }
+  #drawer-button {
+    display: inline-block;
+  }
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.form-input,
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea,
+select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #e6eef8;
+  background: #fff;
+}
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+}
+.btn-ghost {
+  background: transparent;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.footer {
+  padding: 12px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* View Transitions API styles (if supported) */
+@supports (view-transition: 1) {
+  /* smooth cross-fade + slight slide for page transitions */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    transition: opacity 320ms ease, transform 320ms ease;
+    will-change: opacity, transform;
+  }
+  /* new content enters slightly lower and fades in */
+  ::view-transition-new(root) {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  /* old content fades out */
+  ::view-transition-old(root) {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* fallback for browsers without View Transitions API: use existing .view-enter */
+@supports not (view-transition: 1) {
+  .view-enter {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  .view {
+    transition: opacity 240ms ease, transform 240ms ease;
+  }
+}
